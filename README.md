@@ -1,6 +1,43 @@
+[snake.yml](https://github.com/user-attachments/files/35556860/snake.yml)
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8957e5,100:2ea043&height=190&section=header&text=thefirsttime11&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=every%20expert%20was%20once%20a%20beginner&descAlignY=60&descSize=18" alt="thefirsttime11" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8957e5,100:2ea043&height=190&section=header&text=thefirsttime11&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=every%20exname: Generate contribution snake 🐍
+
+on:
+  # Rebuild every 12 hours
+  schedule:
+    - cron: "0 */12 * * *"
+  # Allow manual runs from the Actions tab
+  workflow_dispatch:
+  # Rebuild when you push to main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate snake animation
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Push to the output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+pert%20was%20once%20a%20beginner&descAlignY=60&descSize=18" alt="thefirsttime11" />
 
 <br />
 
